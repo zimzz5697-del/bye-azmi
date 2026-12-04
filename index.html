@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perpisahan Kak Sely Resti Andani — MTsN 1 OKU</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    min-height: 100vh;
+    background: #0f0c29;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== BACKGROUND BALON ===== */
+  .bg-decor {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bubble {
+    position: absolute;
+    bottom: -120px;
+    border-radius: 50%;
+    opacity: 0.25;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.25; }
+    100% { transform: translateY(-120vh) scale(1.3); opacity: 0; }
+  }
+
+  /* ===== HALAMAN ===== */
+  .page {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 18px;
+    animation: pageIn 0.8s ease;
+  }
+  .page.active { display: flex; }
+
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(30px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card {
+    width: 100%;
+    max-width: 760px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+    padding: 50px 38px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(255, 79, 163, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255, 79, 163, 0.15), transparent 30%);
+    animation: rotateGlow 8s linear infinite;
+    z-index: -1;
+  }
+  @keyframes rotateGlow { to { transform: rotate(360deg); } }
+
+  /* ===== TYPOGRAPHY ===== */
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff4fa3, #ffb74d);
+    color: #1a1a1a;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    padding: 9px 22px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 20px rgba(255, 79, 163, 0.4);
+  }
+
+  h1 {
+    font-size: 2.1rem;
+    line-height: 1.25;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #ff4fa3, #ffd54f, #4fc3f7);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+    font-weight: 800;
+  }
+  @keyframes shine { to { background-position: 300% center; } }
+
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #cfcfe6;
+    margin-bottom: 26px;
+  }
+
+  .divider {
+    width: 90px;
+    height: 4px;
+    border-radius: 4px;
+    margin: 0 auto 28px;
+    background: linear-gradient(90deg, #ff4fa3, #ffd54f);
+  }
+
+  .message {
+    text-align: left;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #e8e8f5;
+    margin-bottom: 26px;
+  }
+  .message p { margin-bottom: 14px; }
+  .hl { color: #ffd54f; font-weight: 700; }
+
+  .quote {
+    background: rgba(255, 79, 163, 0.12);
+    border-left: 5px solid #ff4fa3;
+    padding: 18px 22px;
+    border-radius: 12px;
+    font-style: italic;
+    color: #ffd6ea;
+    text-align: left;
+    line-height: 1.7;
+    margin: 24px 0;
+    font-size: 0.97rem;
+  }
+
+  .signature {
+    margin-top: 26px;
+    font-size: 0.95rem;
+    color: #cfcfe6;
+  }
+  .signature strong {
+    display: block;
+    font-size: 1.15rem;
+    margin-top: 6px;
+    color: #ffd54f;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    margin-top: 34px;
+  }
+
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 15px 30px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, #ff4fa3, #ff8a5c);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(255, 79, 163, 0.5);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 35px rgba(255, 79, 163, 0.7);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-3px);
+  }
+
+  .btn-wa {
+    background: linear-gradient(90deg, #25d366, #128c7e);
+    color: #fff;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45);
+    animation: waPulse 2s infinite;
+  }
+  .btn-wa:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 14px 35px rgba(37, 211, 102, 0.7);
+  }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45); }
+    50% { box-shadow: 0 8px 40px rgba(37, 211, 102, 0.9); }
+  }
+
+  /* ===== HEARTS ===== */
+  .hearts {
+    margin-top: 26px;
+    font-size: 1.4rem;
+    letter-spacing: 8px;
+  }
+  .hearts span {
+    display: inline-block;
+    animation: pulse 1.6s infinite;
+  }
+  .hearts span:nth-child(2) { animation-delay: 0.25s; }
+  .hearts span:nth-child(3) { animation-delay: 0.5s; }
+  .hearts span:nth-child(4) { animation-delay: 0.75s; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.35) rotate(8deg); }
+  }
+
+  /* ===== PAGE 2 ===== */
+  .avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    background: linear-gradient(135deg, #ff4fa3, #ffd54f);
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.12),
+                0 15px 40px rgba(255, 79, 163, 0.5);
+    animation: avatarFloat 3s ease-in-out infinite;
+  }
+  @keyframes avatarFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .dev-name {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #4fc3f7, #ffd54f, #ff4fa3);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 4s linear infinite;
+    margin-bottom: 6px;
+  }
+
+  .dev-role {
+    color: #cfcfe6;
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+
+  /* ================================================= */
+  /* ============ PEMUTAR LAGU (2 KOLOM) ============= */
+  /* ================================================= */
+  .music-section {
+    margin: 30px 0 10px;
+  }
+  .music-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffd54f;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+
+  .music-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .music-player {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 18px;
+    padding: 16px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: all 0.3s ease;
+  }
+  .music-player:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 79, 163, 0.4);
+  }
+  .music-player.playing {
+    border-color: #ff4fa3;
+    box-shadow: 0 0 20px rgba(255, 79, 163, 0.35);
+  }
+
+  .song-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #e8e8f5;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .play-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .play-btn {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, #ff4fa3, #ff8a5c);
+    box-shadow: 0 6px 18px rgba(255, 79, 163, 0.45);
+    transition: all 0.25s ease;
+  }
+  .play-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(255, 79, 163, 0.7);
+  }
+  .play-btn.playing {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.5);
+  }
+
+  .progress-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ff4fa3, #ffd54f);
+    transition: width 0.15s linear;
+  }
+
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: #b9b9d4;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===== STEP INDICATOR ===== */
+  .steps {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
+    transition: all 0.4s ease;
+  }
+  .dot.active {
+    width: 30px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ff4fa3, #ffd54f);
+  }
+
+  @media (max-width: 520px) {
+    .card { padding: 34px 20px; border-radius: 22px; }
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 0.95rem; }
+    .message { font-size: 0.92rem; }
+    .btn { padding: 13px 22px; font-size: 0.88rem; width: 100%; }
+    .dev-name { font-size: 1.4rem; }
+    .music-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== BACKGROUND BALON ===== -->
+<div class="bg-decor" id="bgDecor"></div>
+
+<!-- ================================================= -->
+<!-- ============ HALAMAN 1: SEMUA SISWA ============= -->
+<!-- ================================================= -->
+<section class="page active" id="page1">
+  <div class="card">
+    <div class="steps">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+    </div>
+
+    <div class="badge">MTsN 1 OKU</div>
+    <h1>Selamat Jalan, Kak Sely Resti Andani</h1>
+    <h2>Kakak PPL yang Telah Selesai Simulasi Mengajar 💐</h2>
+    <div class="divider"></div>
+
+    <div class="message">
+      <p>
+        Kak <span class="hl">Sely Resti Andani</span>, dari kami semua
+        <span class="hl">siswa-siswi MTsN 1 OKU</span> — terima kasih yang
+        sebesar-besarnya atas waktu, ilmu, kesabaran, dan senyum yang kakak
+        berikan selama masa simulasi mengajar di sekolah kami.
+      </p>
+      <p>
+        Setiap pertemuan, setiap materi, dan setiap kenangan yang kakak
+        hadirkan akan selalu kami ingat. Masa simulasi mengajar mungkin
+        singkat, tapi kesan yang kakak tinggalkan akan abadi di hati kami.
+      </p>
+      <p>
+        Teruslah melangkah, Kak. Jadilah guru yang menginspirasi, yang
+        mengajar dengan ilmu dan mendidik dengan hati. Semoga segala
+        kebaikan kakak dibalas berlipat ganda. 🤲
+      </p>
+    </div>
+
+    <!-- ================= PEMUTAR LAGU ================= -->
+    <div class="music-section">
+      <div class="music-title">🎵 Lagu Perpisahan</div>
+
+      <div class="music-grid">
+        <!-- LAGU 1 -->
+        <div class="music-player" id="player1">
+          <div class="song-name" id="song1">🎶 Perpisahan 1</div>
+          <div class="play-row">
+            <button class="play-btn" id="btn1" onclick="togglePlay(1)">▶</button>
+            <div class="progress-wrap">
+              <div class="progress-bar" id="bar1" onclick="seekSong(event, 1)">
+                <div class="progress-fill" id="fill1"></div>
+              </div>
+              <div class="time-row">
+                <span id="cur1">0:00</span>
+                <span id="dur1">0:00</span>
+              </div>
+            </div>
+          </div>
+          <audio id="audio1" preload="metadata"
+            src="https://latin-scarlet-ledtv80q.edgeone.dev"></audio>
+        </div>
+
+        <!-- LAGU 2 -->
+        <div class="music-player" id="player2">
+          <div class="song-name" id="song2">🎶 Perpisahan 2</div>
+          <div class="play-row">
+            <button class="play-btn" id="btn2" onclick="togglePlay(2)">▶</button>
+            <div class="progress-wrap">
+              <div class="progress-bar" id="bar2" onclick="seekSong(event, 2)">
+                <div class="progress-fill" id="fill2"></div>
+              </div>
+              <div class="time-row">
+                <span id="cur2">0:00</span>
+                <span id="dur2">0:00</span>
+              </div>
+            </div>
+          </div>
+          <audio id="audio2" preload="metadata"
+            src="https://competent-plum-c6vjr19g.edgeone.dev"></audio>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      "Perpisahan bukan akhir dari pertemuan, melainkan awal dari cerita
+      baru yang lebih indah. Terima kasih telah menjadi bagian dari
+      perjalanan kami, Kak Sely."
+    </div>
+
+    <div class="signature">
+      Hormat dan doa kami,
+      <strong>Seluruh Siswa-Siswi MTsN 1 OKU</strong>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-primary" onclick="showPage(2)">
+        ➡️ Lanjut ke Halaman Developer
+      </button>
+    </div>
+
+    <div class="hearts">
+      <span>💖</span><span>🌸</span><span>✨</span><span>💖</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================= -->
+<!-- ============ HALAMAN 2: DEVELOPER =============== -->
+<!-- ================================================= -->
+<section class="page" id="page2">
+  <div class="card">
+    <div class="steps">
+      <div class="dot"></div>
+      <div class="dot active"></div>
+    </div>
+
+    <div class="avatar">👨‍💻</div>
+
+    <div class="badge">Developer Web</div>
+    <div class="dev-name">Azmi</div>
+    <div class="dev-role">Pembuat Website Perpisahan Ini</div>
+    <div class="divider"></div>
+
+    <div class="message">
+      <p>
+        <span class="hl">Terima kasih banyak, Kak Sely Resti Andani</span>,
+        telah mengajar dan membersamai siswa-siswi MTsN 1 OKU selama
+        beberapa waktu dalam masa simulasi mengajar. Kehadiran kakak,
+        ilmu yang kakak bagikan, serta kesabaran yang kakak tunjukkan
+        adalah hadiah berharga bagi kami semua. 🙏
+      </p>
+      <p>
+        Terima kasih juga untuk setiap senyum, teguran, dan motivasi yang
+        kakak berikan. Semoga ilmu yang kakak ajarkan menjadi berkah,
+        dan semoga kakak sukses di masa depan sebagai guru yang
+        menginspirasi banyak murid. 🌟
+      </p>
+      <p>
+        Website ini dibuat oleh <span class="hl">Azmi</span>, developer di
+        balik layar yang merancang halaman perpisahan ini dengan penuh
+        dedikasi. Kalau kamu ingin mengucapkan terima kasih, silakan
+        klik tombol di bawah ini ya. 💬
+      </p>
+    </div>
+
+    <div class="quote">
+      "Terima kasih banyak Kak Sely telah mengajar di MTsN 1 OKU. Dari
+      developer: yuk, Sely! Klik tombol di bawah untuk mengucapkan terima
+      kasih ke saya di WhatsApp. 💌"
+    </div>
+
+    <div class="signature">
+      Dibuat dengan ❤️ oleh
+      <strong>Azmi — Developer</strong>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-wa" onclick="kirimWA()">
+        💬 Mohon di Klik: Kirim Terima Kasih ke Developer
+      </button>
+      <button class="btn btn-secondary" onclick="showPage(1)">
+        ⬅️ Kembali ke Halaman Perpisahan
+      </button>
+    </div>
+
+    <div class="hearts">
+      <span>💚</span><span>💻</span><span>✨</span><span>💚</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  /* ============================================================
+     NOMOR WHATSAPP DEVELOPER
+  ============================================================ */
+  const WA_DEVELOPER = "6288286759597";
+
+  /* ============================================================
+     PESAN DARI SELY (seolah-olah Sely yang mengirim)
+  ============================================================ */
+  const PESAN =
+`Halo Azmi, saya Sely Resti Andani. 🙏✨
+
+Terima kasih banyak ya, Azmi, sudah membuatkan website perpisahan yang sangat keren ini untuk saya dan siswa-siswi MTsN 1 OKU. Saya benar-benar kagum dan terharu dengan hasilnya — desainnya meriah, kata-katanya menyentuh, dan semuanya dibuat dengan penuh dedikasi.
+
+Terima kasih sudah meluangkan waktu, tenaga, dan pikiran untuk merancang halaman perpisahan ini. Website ini akan menjadi kenangan indah bagi saya setelah selesai masa simulasi mengajar di MTsN 1 OKU. Saya sangat mengapresiasi usaha dan kreativitas yang Azmi berikan.
+
+Semoga kebaikan Azmi dibalas berlipat ganda, dan semoga Azmi sukses selalu sebagai developer yang hebat. Terus berkarya ya! 💻🌟
+
+Sekali lagi, terima kasih banyak, Azmi. Website-nya luar biasa! 💌
+
+Salam hangat,
+Sely Resti Andani`;
+
+  /* ===== Navigasi halaman ===== */
+  function showPage(num) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById("page" + num).classList.add("active");
+    document.querySelectorAll(".dot").forEach((d, i) => {
+      d.classList.toggle("active", i === num - 1);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ===== Klik tombol → langsung ke WhatsApp ===== */
+  function kirimWA() {
+    const url = "https://wa.me/" + WA_DEVELOPER + "?text=" + encodeURIComponent(PESAN);
+    window.open(url, "_blank");
+  }
+
+  /* ============================================================
+     LOGIKA PEMUTAR LAGU
+  ============================================================ */
+  const audio1 = document.getElementById("audio1");
+  const audio2 = document.getElementById("audio2");
+
+  function formatTime(sec) {
+    if (isNaN(sec)) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+
+  function togglePlay(n) {
+    const audio = n === 1 ? audio1 : audio2;
+    const btn = document.getElementById("btn" + n);
+    const player = document.getElementById("player" + n);
+
+    const other = n === 1 ? audio2 : audio1;
+    const otherBtn = document.getElementById("btn" + (n === 1 ? 2 : 1));
+    const otherPlayer = document.getElementById("player" + (n === 1 ? 2 : 1));
+    if (!other.paused) {
+      other.pause();
+      otherBtn.textContent = "▶";
+      otherBtn.classList.remove("playing");
+      otherPlayer.classList.remove("playing");
+    }
+
+    if (!audio.src) {
+      alert("Link lagu " + n + " belum diisi. Silakan isi dulu link lagunya.");
+      return;
+    }
+
+    if (audio.paused) {
+      audio.play();
+      btn.textContent = "⏸";
+      btn.classList.add("playing");
+      player.classList.add("playing");
+    } else {
+      audio.pause();
+      btn.textContent = "▶";
+      btn.classList.remove("playing");
+      player.classList.remove("playing");
+    }
+  }
+
+  function updateProgress(n) {
+    const audio = n === 1 ? audio1 : audio2;
+    const fill = document.getElementById("fill" + n);
+    const cur = document.getElementById("cur" + n);
+    const dur = document.getElementById("dur" + n);
+
+    if (audio.duration) {
+      const percent = (audio.currentTime / audio.duration) * 100;
+      fill.style.width = percent + "%";
+      cur.textContent = formatTime(audio.currentTime);
+      dur.textContent = formatTime(audio.duration);
+    }
+  }
+
+  function seekSong(e, n) {
+    const audio = n === 1 ? audio1 : audio2;
+    const bar = document.getElementById("bar" + n);
+    const rect = bar.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const percent = clickX / rect.width;
+    if (audio.duration) {
+      audio.currentTime = percent * audio.duration;
+    }
+  }
+
+  [1, 2].forEach(n => {
+    const audio = n === 1 ? audio1 : audio2;
+    const btn = document.getElementById("btn" + n);
+    const player = document.getElementById("player" + n);
+
+    audio.addEventListener("timeupdate", () => updateProgress(n));
+    audio.addEventListener("loadedmetadata", () => updateProgress(n));
+    audio.addEventListener("ended", () => {
+      btn.textContent = "▶";
+      btn.classList.remove("playing");
+      player.classList.remove("playing");
+      document.getElementById("fill" + n).style.width = "100%";
+    });
+  });
+
+  /* ===== Background balon ===== */
+  (function createBubbles() {
+    const decor = document.getElementById("bgDecor");
+    const colors = ["#ff4fa3", "#ffd54f", "#4fc3f7", "#25d366", "#b388ff", "#ff8a5c"];
+    const total = 22;
+
+    for (let i = 0; i < total; i++) {
+      const b = document.createElement("div");
+      b.classList.add("bubble");
+      const size = Math.random() * 70 + 20;
+      b.style.width = size + "px";
+      b.style.height = size + "px";
+      b.style.left = Math.random() * 100 + "%";
+      b.style.background = colors[Math.floor(Math.random() * colors.length)];
+      b.style.animationDuration = (Math.random() * 15 + 12) + "s";
+      b.style.animationDelay = (Math.random() * 10) + "s";
+      decor.appendChild(b);
+    }
+  })();
+</script>
+
+</body>
+</html>
